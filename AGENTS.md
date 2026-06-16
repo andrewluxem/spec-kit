@@ -1,5 +1,63 @@
 # AGENTS.md
 
+<!-- BEGIN Some Luck overlay — repo-local agent operating kit. Reversible: delete this
+section (down to the matching END marker) to restore the original upstream AGENTS.md. -->
+
+## Repo-Local Agent Operating Kit (Some Luck overlay — read first)
+
+> This short section is a **Some Luck overlay** added for repo-local AI-agent sessions.
+> Everything from *About Spec Kit and Specify* onward is **spec-kit's own upstream
+> `AGENTS.md`, unchanged** — it remains the authoritative guide for adding agent support
+> to the Specify CLI. This overlay does not modify, override, or reinterpret that guide;
+> it only points agents at the operating contract before they touch the repo.
+
+**Canonical contract: [`CLAUDE.md`](./CLAUDE.md).** It is the full, agent-agnostic
+operating contract (Codex included). Read it before doing anything beyond read-only
+inspection. Where this overlay is briefer than `CLAUDE.md`, defer to `CLAUDE.md`; where
+`CLAUDE.md` sets a hard rule, that rule wins.
+
+This repo — **spec-kit** (the GitHub **Spec Kit** / **Specify CLI** toolkit) — is a
+**Python toolkit, template, and release repo for Spec-Driven Development**. The blast
+radius of a mistake is **not** a broken local page: it is a bad edit to a template,
+command template, workflow script, CLI behavior, or packaging rule **propagating to
+every project `specify init` scaffolds and every published release**, or an accidental
+**scaffold / generate / release / publish**. Two boundaries govern everything:
+
+1. **Toolkit source-of-truth vs accidental edit / propagation.** `src/specify_cli/`,
+   `templates/` (especially `templates/commands/`), `scripts/bash/` +
+   `scripts/powershell/`, `pyproject.toml`, `extensions/`, `presets/`, and
+   `.github/workflows/` fan out downstream — change them only on an explicitly scoped
+   task. Keep `bash` ↔ `powershell` and `AGENT_CONFIG` ↔ README ↔ release-scripts
+   invariants in sync.
+2. **Prepare / validate vs scaffold / generate / release / publish.** Normal agent
+   output is a reviewable diff plus read-validation. `specify init`, the release
+   generators, version bumps, `gh release create` / PyPI publish, the SDD/context
+   scripts, and CI/release workflows are **separate, human-gated** actions — see
+   `CLAUDE.md` → **Never Run**.
+
+Quick rules (full detail in `CLAUDE.md`):
+
+- **Never run** `specify init`, the release pipeline, the SDD/context scripts, package
+  installs, or any CI/workflow/network call to "verify" a change.
+- **Never inspect or expose** secrets — `.env`, API keys, `GITHUB_TOKEN`/PyPI
+  credentials, webhook URLs (`.env.example` placeholders are fine).
+- **Stay in scope.** This operating-kit rollout is **docs-only**: `CLAUDE.md`, this
+  `AGENTS.md` overlay, and `.claude/commands/*.md`. Do not touch toolkit source-of-truth
+  files as a side effect.
+- **Verify, don't invent.** Every claim about commands, flags, agents, paths, or CI must
+  be traceable to this repo. If you cannot verify it, say so.
+- **No commit / push / merge / release without approval.** And note: `origin` is the
+  **upstream `github/spec-kit`**, *not* a Some Luck fork — pushing or opening a PR needs
+  a fork Andrew controls. Base branch is `main`; PR base is `origin/main`.
+
+Slash-command playbooks live in [`.claude/commands/`](./.claude/commands/):
+`/repo-handoff`, `/safe-commit`, `/post-merge-sweeper`, `/pr-review`,
+`/codex-claude-compare`, `/brand-agent-selection`.
+
+<!-- END Some Luck overlay. Original upstream AGENTS.md continues unchanged below. -->
+
+---
+
 ## About Spec Kit and Specify
 
 **GitHub Spec Kit** is a comprehensive toolkit for implementing Spec-Driven Development (SDD) - a methodology that emphasizes creating clear specifications before implementation. The toolkit includes templates, scripts, and workflows that guide development teams through a structured approach to building software.
